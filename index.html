@@ -30,10 +30,20 @@
                     <p class="brand-sub">Personal finance, simplified</p>
                 </div>
             </div>
-            <button id="toggle" class="theme-toggle" type="button">
-                <span class="toggle-icon" id="toggleIcon">🌙</span>
-                <span class="toggle-text" id="toggleText">Dark Mode</span>
-            </button>
+            <div class="header-actions">
+                <div class="user-chip">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                    <div>
+                        <div class="user-name" id="userName">-</div>
+                        <div class="user-email" id="userEmail">-</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-ghost">🚪 Log out</button>
+                <button id="toggle" class="theme-toggle">
+                    <span class="toggle-icon" id="toggleIcon">🌙</span>
+                    <span class="toggle-text" id="toggleText">Dark Mode</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -56,63 +66,57 @@
     <!-- DASHBOARD GRID -->
     <div class="dashboard-grid">
 
-        <!-- ADD TRANSACTION -->
-        <div class="card transaction-card">
-            <h3 class="card-title">➕ Add Transaction</h3>
+        <!-- ADD / EDIT TRANSACTION -->
+        <div class="card transaction-card" id="txFormCard">
+            <h3 class="card-title" id="txFormTitle">➕ Add Transaction</h3>
+            <div class="edit-banner hidden" id="editBanner">
+                ✏️ Editing a transaction
+                <button type="button" id="cancelEditBtn">Cancel</button>
+            </div>
 
             <form id="form">
+                <div class="form-row" style="margin-bottom:12px">
+                    <button type="button" class="btn" id="typeIncomeBtn" style="background:var(--success);color:#fff;opacity:0.45">↑ Income</button>
+                    <button type="button" class="btn" id="typeExpenseBtn" style="background:var(--danger);color:#fff">↓ Expense</button>
+                </div>
+
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="text">Description</label>
-                        <input type="text" id="text" placeholder="e.g. Grocery shopping" required class="input-primary">
+                        <label>Description</label>
+                        <input type="text" id="text" placeholder="e.g. Grocery shopping" required class="input-primary" maxlength="200">
+                        <span class="field-error" data-error-for="description"></span>
                     </div>
                     <div class="form-group">
-                        <label for="category">Category</label>
+                        <label>Category</label>
                         <select id="category" required class="input-primary">
                             <option value="">Select category</option>
-                            <option value="Food">🍔 Food</option>
-                            <option value="Travel">✈️ Travel</option>
-                            <option value="Shopping">🛍️ Shopping</option>
-                            <option value="Salary">💰 Salary</option>
-                            <option value="Bills">💡 Bills</option>
-                            <option value="Entertainment">🎮 Entertainment</option>
-                            <option value="Health">🏥 Health</option>
-                            <option value="Other">📦 Other</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
                         </select>
+                        <span class="field-error" data-error-for="category"></span>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="amount">Amount <small>(+ income, − expense)</small></label>
-                        <input type="number" id="amount" placeholder="e.g. 500 or -200" required class="input-primary" step="0.01">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="e.g. 500" required class="input-primary" step="0.01" min="0.01">
+                        <span class="field-error" data-error-for="amount"></span>
                     </div>
                     <div class="form-group">
-                        <label for="date">Date</label>
+                        <label>Date</label>
                         <input type="date" id="date" required class="input-primary">
+                        <span class="field-error" data-error-for="occurred_on"></span>
                     </div>
                 </div>
 
-                <label class="recurring-toggle" for="isRecurring">
-                    <input type="checkbox" id="isRecurring">
-                    <span>Repeat this transaction</span>
-                </label>
-                <div class="form-row recurring-options" id="recurringOptions" hidden>
-                    <div class="form-group">
-                        <label for="recurringFrequency">Repeat</label>
-                        <select id="recurringFrequency" class="input-primary">
-                            <option value="weekly">Weekly</option>
-                            <option value="monthly" selected>Monthly</option>
-                            <option value="yearly">Yearly</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="recurringEndDate">End date <small>(optional)</small></label>
-                        <input type="date" id="recurringEndDate" class="input-primary">
-                    </div>
-                </div>
-
-                <button class="btn btn-primary btn-block">Add Transaction</button>
+                <button class="btn btn-primary btn-block" id="txSubmitBtn">Add Transaction</button>
             </form>
         </div>
 
@@ -125,13 +129,22 @@
             <p class="chart-empty" id="chartEmpty">Add expenses to see the breakdown</p>
         </div>
 
+        <!-- TREND -->
+        <div class="card trend-card">
+            <h3 class="card-title">📈 6-Month Trend</h3>
+            <div class="trend-wrap">
+                <canvas id="trendChart"></canvas>
+            </div>
+            <p class="chart-empty" id="trendEmpty" style="display:none">Add transactions across a few months to see your trend</p>
+        </div>
+
         <!-- BUDGET -->
         <div class="card budget-card">
             <h3 class="card-title">🎯 Monthly Budget</h3>
 
             <div class="budget-input-row">
                 <input type="number" id="budgetInput" placeholder="Set budget (₹)" class="input-primary" min="0" step="0.01">
-                <button id="setBudget" class="btn btn-primary" type="button">Set</button>
+                <button id="setBudget" class="btn btn-primary">Set</button>
             </div>
 
             <div class="budget-stats" id="budgetStats">
@@ -140,7 +153,7 @@
                     <span class="budget-value">₹<span id="budget">0</span></span>
                 </div>
                 <div class="budget-row">
-                    <span class="budget-label">Spent</span>
+                    <span class="budget-label">Spent this month</span>
                     <span class="budget-value expense-text" id="budgetSpent">₹0</span>
                 </div>
                 <div class="budget-row">
@@ -154,34 +167,30 @@
             </div>
         </div>
 
+        <!-- INSIGHTS -->
+        <div class="card insights-card">
+            <h3 class="card-title">🔎 Insights</h3>
+            <div id="insightList"></div>
+        </div>
+
         <!-- HISTORY -->
         <div class="card history-card">
             <div class="history-header">
                 <h3 class="card-title">📋 Transaction History</h3>
-                <input type="text" id="search" placeholder="🔍 Search..." class="search-input" aria-label="Search transactions">
+                <input type="text" id="search" placeholder="🔍 Search..." class="search-input">
             </div>
-            <ul id="list">
-                <li class="empty-state">No transactions yet — add your first one.</li>
-            </ul>
-        </div>
-
-        <!-- RECURRING TRANSACTIONS -->
-        <div class="card recurring-card">
-            <h3 class="card-title">🔁 Recurring Transactions</h3>
-            <p class="recurring-hint">Scheduled items are added automatically when you open the app.</p>
-            <ul id="recurringList">
-                <li class="empty-state">No recurring transactions yet.</li>
-            </ul>
+            <ul id="list"></ul>
+            <div class="pagination" id="pagination"></div>
         </div>
 
         <!-- DATA ACTIONS -->
         <div class="card actions-card">
             <h3 class="card-title">💾 Data</h3>
             <div class="actions-grid">
-                <button id="downloadCSV" class="btn btn-success" type="button">
+                <button id="downloadCSV" class="btn btn-success">
                     <span>📥</span> Export CSV
                 </button>
-                <button id="backupData" class="btn btn-info" type="button">
+                <button id="backupData" class="btn btn-info">
                     <span>💾</span> Backup JSON
                 </button>
                 <label for="restoreFile" class="btn btn-warning">
@@ -189,7 +198,7 @@
                 </label>
                 <input type="file" id="restoreFile" accept=".json" hidden>
             </div>
-            <p class="actions-hint">Backup saves transactions, recurring schedules, and budget. Restore from any previous backup.</p>
+            <p class="actions-hint">Backup saves everything. Restoring replaces your current data with the backup.</p>
         </div>
 
     </div>
@@ -201,16 +210,9 @@
 
 </div>
 
-<!-- SCRIPT -->
-<script src="script.js"></script>
-
-<!-- SERVICE WORKER -->
-<script>
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./service-worker.js')
-        .catch(err => console.log("SW registration failed:", err));
-}
-</script>
-
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
