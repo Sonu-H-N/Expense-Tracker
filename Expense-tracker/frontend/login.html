@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Expense Tracker Pro</title>
+<meta name="description" content="Log in to Expense Tracker Pro.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6366f1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<main class="auth-card">
+  <div class="auth-brand">
+    <span class="brand-icon">💰</span>
+    <span>Expense Tracker Pro</span>
+  </div>
+
+  <h2>Welcome back</h2>
+  <p class="sub">Log in to see your balance and spending insights.</p>
+
+  <div id="formError" class="auth-error" role="alert"></div>
+
+  <form id="loginForm" novalidate>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Email</label>
+      <input class="input-primary" type="email" id="email" autocomplete="email" required>
+      <span class="field-error" data-error-for="email"></span>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Password</label>
+      <input class="input-primary" type="password" id="password" autocomplete="current-password" required>
+      <span class="field-error" data-error-for="password"></span>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Log in</button>
+  </form>
+
+  <p class="auth-switch">Don't have an account? <a href="register.html">Create one</a></p>
+
+  <div class="auth-demo">Demo login: <strong>demo@expensetracker.app</strong> / <strong>demo1234</strong></div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
