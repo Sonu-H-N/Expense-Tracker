@@ -2,7 +2,7 @@
   "name": "Expense Tracker Pro",
   "short_name": "ExpenseTracker",
   "description": "Track income, expenses and budgets with charts, CSV export, backup/restore, and offline support.",
-  "start_url": "./index.html",
+  "start_url": "./login.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
