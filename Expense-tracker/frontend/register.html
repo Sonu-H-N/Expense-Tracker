@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — Expense Tracker Pro</title>
+<meta name="description" content="Create your Expense Tracker Pro account.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6366f1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<main class="auth-card">
+  <div class="auth-brand">
+    <span class="brand-icon">💰</span>
+    <span>Expense Tracker Pro</span>
+  </div>
+
+  <h2>Create your account</h2>
+  <p class="sub">Track income, expenses, and budgets in one place.</p>
+
+  <div id="formError" class="auth-error" role="alert"></div>
+
+  <form id="registerForm" novalidate>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Full name</label>
+      <input class="input-primary" type="text" id="name" autocomplete="name" required>
+      <span class="field-error" data-error-for="name"></span>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Email</label>
+      <input class="input-primary" type="email" id="email" autocomplete="email" required>
+      <span class="field-error" data-error-for="email"></span>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Password <small>(8+ chars, incl. a number)</small></label>
+      <input class="input-primary" type="password" id="password" autocomplete="new-password" required>
+      <span class="field-error" data-error-for="password"></span>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Create account</button>
+  </form>
+
+  <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
