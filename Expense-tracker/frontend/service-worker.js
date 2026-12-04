@@ -3,15 +3,21 @@
    Cache-first offline support for the full app shell
    ========================================================== */
 
-const CACHE_NAME = "expense-tracker-v5";
+const CACHE_NAME = "expense-tracker-v6";
 
 const STATIC_CACHE = [
     "./",
     "./index.html",
+    "./login.html",
+    "./register.html",
     "./style.css",
-    "./script.js",
     "./manifest.json",
-    "https://cdn.jsdelivr.net/npm/chart.js"
+    "./js/config.js",
+    "./js/api.js",
+    "./js/ui.js",
+    "./js/app.js",
+    "./js/login.js",
+    "./js/register.js"
 ];
 
 self.addEventListener("install", event => {
@@ -37,6 +43,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
+    // Never cache API calls — this app's data changes on every write, and a
+    // cache-first strategy here would silently serve stale transactions,
+    // balances, and budgets after every edit/delete. Always hit the network.
+    if (event.request.url.includes("/api/")) return;
+
     event.respondWith(
         caches.match(event.request).then(cached => {
             if (cached) return cached;
@@ -49,7 +60,7 @@ self.addEventListener("fetch", event => {
                 return response;
             }).catch(() => {
                 if (event.request.mode === "navigate") {
-                    return caches.match("./index.html");
+                    return caches.match("./login.html");
                 }
             });
         })
