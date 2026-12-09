@@ -3,7 +3,7 @@
    Cache-first offline support for the full app shell
    ========================================================== */
 
-const CACHE_NAME = "expense-tracker-v6";
+const CACHE_NAME = "expense-tracker-v7";
 
 const STATIC_CACHE = [
     "./",
@@ -43,9 +43,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
-    // Never cache API calls — this app's data changes on every write, and a
-    // cache-first strategy here would silently serve stale transactions,
-    // balances, and budgets after every edit/delete. Always hit the network.
+    // Never cache API calls — keep account data fresh after every write.
     if (event.request.url.includes("/api/")) return;
 
     event.respondWith(
