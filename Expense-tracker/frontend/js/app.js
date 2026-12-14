@@ -9,6 +9,7 @@
   const form = $("#form");
   const list = $("#list");
   const search = $("#search");
+  const typeFilter = $("#typeFilter");
   const pagination = $("#pagination");
   const budgetInput = $("#budgetInput");
   const submitButton = $("#txSubmitBtn");
@@ -17,6 +18,7 @@
   const pageSize = 8;
   let page = 1;
   let query = "";
+  let transactionFilter = "";
   let transactionRows = [];
   let summary = null;
   let editingId = null;
@@ -87,7 +89,10 @@
     try {
       const [nextSummary, transactions] = await Promise.all([
         api.get("/transactions/summary"),
-        api.get("/transactions", { page, pageSize, q: query || undefined, sort: "occurred_on", order: "desc" }),
+        api.get("/transactions", {
+          page, pageSize, q: query || undefined, type: transactionFilter || undefined,
+          sort: "occurred_on", order: "desc",
+        }),
       ]);
       summary = nextSummary;
       transactionRows = transactions.data || [];
@@ -125,7 +130,12 @@
 
   function renderTransactions(pageInfo = {}) {
     if (!transactionRows.length) {
-      list.innerHTML = `<li class="empty-state">${query ? "No transactions match your search." : "No transactions yet — add your first one above."}</li>`;
+      const emptyMessage = query
+        ? `No ${transactionFilter ? `${transactionFilter} ` : ""}transactions match your search.`
+        : transactionFilter
+          ? `No ${transactionFilter} transactions found.`
+          : "No transactions yet — add your first one above.";
+      list.innerHTML = `<li class="empty-state">${emptyMessage}</li>`;
       pagination.innerHTML = "";
       return;
     }
@@ -301,6 +311,12 @@
     }, 250);
   });
 
+  typeFilter.addEventListener("change", () => {
+    transactionFilter = typeFilter.value;
+    page = 1;
+    loadDashboard();
+  });
+
   $("#typeIncomeBtn").addEventListener("click", () => setTransactionType("income"));
   $("#typeExpenseBtn").addEventListener("click", () => setTransactionType("expense"));
   $("#cancelEditBtn").addEventListener("click", resetForm);
@@ -365,6 +381,8 @@
       page = 1;
       query = "";
       search.value = "";
+      transactionFilter = "";
+      typeFilter.value = "";
       await loadDashboard();
       showToast("Backup restored");
     } catch (error) { showToast(apiErrorMessage(error)); }

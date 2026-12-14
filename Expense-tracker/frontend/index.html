@@ -177,7 +177,15 @@
         <div class="card history-card">
             <div class="history-header">
                 <h3 class="card-title">📋 Transaction History</h3>
-                <input type="text" id="search" placeholder="🔍 Search..." class="search-input">
+                <div class="history-controls">
+                    <label for="typeFilter">Type</label>
+                    <select id="typeFilter" class="history-type-filter">
+                        <option value="">All types</option>
+                        <option value="expense">Expenses</option>
+                        <option value="income">Income</option>
+                    </select>
+                    <input type="text" id="search" placeholder="🔍 Search..." class="search-input">
+                </div>
             </div>
             <ul id="list"></ul>
             <div class="pagination" id="pagination"></div>

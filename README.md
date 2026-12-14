@@ -161,7 +161,8 @@ one of the two values.
 ### Search, sort, pagination
 The transaction list now supports server-side search and pagination
 instead of rendering every row from an in-memory array — matters once
-you've logged a few hundred transactions.
+you've logged a few hundred transactions. Filter the list to income or
+expenses while keeping search and pagination active.
 
 ### Insights
 A small rule-based panel (not AI — deterministic, computed from your
